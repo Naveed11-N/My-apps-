@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eine Nachricht für dich</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1c1418;font-family:Georgia,serif;color:#f5eef1;overflow:hidden}
+.box{width:90%;max-width:380px;text-align:center}
+.big{font-size:60px;animation:beat 1.4s infinite}
+.card{background:#2a1f24;border:1px solid #4b2a38;border-radius:14px;padding:20px;font-size:19px;line-height:1.8;margin:12px 0}
+.muted{color:#b9a7af;font-size:15px}
+.pink{color:#ED93B1}
+.s{display:none;animation:pop .7s ease-out}
+.h{position:fixed;top:-40px;animation:fall 3.5s linear forwards}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}45%{transform:scale(1.1)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes fall{to{transform:translateY(110vh) rotate(40deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="s" id="s1" style="display:block">
+    <div class="big">❤️</div>
+    <h2>Liebe Noziya</h2>
+    <p class="muted">Jemand hat dir eine Nachricht hinterlassen … sie öffnet sich in wenigen Augenblicken</p>
+    <div id="cd" style="font-size:44px">10</div>
+  </div>
+  <div class="s" id="s2">
+    <div class="big">🎂</div>
+    <p class="muted">Von: <span class="pink">jemandem, der dich nie vergisst</span></p>
+    <div class="card"><span class="pink">Liebe Noziya,</span><br>alles Gute zum Geburtstag!<br><br>Ich denke immer noch oft an dich und wünsche mir, dass du immer glücklich bist.</div>
+  </div>
+</div>
+<script>
+function hearts(n){for(let i=0;i<n;i++){const h=document.createElement('div');h.className='h';h.textContent=['❤️','💖','💕','🌸'][i%4];h.style.left=Math.random()*95+'vw';h.style.fontSize=(16+Math.random()*20)+'px';h.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),5500)}}
+let l=10;const t=setInterval(()=>{l--;document.getElementById('cd').textContent=l;if(l<=0){clearInterval(t);document.getElementById('s1').style.display='none';document.getElementById('s2').style.display='block';hearts(30);setInterval(()=>hearts(8),2500)}},1000);
+</script>
+</body>
+</html>
